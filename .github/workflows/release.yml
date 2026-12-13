@@ -1,0 +1,25 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-2022      # has NSIS; windows-latest does not
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - name: Build and pack
+        shell: pwsh
+        run: ./pack.ps1
+      - name: Draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $name = "dist/TrayFolder-$($tag.TrimStart('v'))"
+          $files = (Get-Item "$name-setup.exe", "$name-win-x64.zip", dist/SHA256SUMS.txt -ErrorAction Stop).FullName   # fails when the tag and the project's version differ
+          gh release create $tag @files --draft --title "Tray Folder $tag" --generate-notes --repo "${{ github.repository }}"

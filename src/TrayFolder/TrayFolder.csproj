@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>TrayFolder</AssemblyName>
+    <RootNamespace>TrayFolder</RootNamespace>
+    <Version>0.8.0</Version>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Product>Tray Folder</Product>
+    <!-- The version stays plain, and no folder names of the PC it was built on end up in the files. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <PathMap>$(MSBuildProjectDirectory)=TrayFolder</PathMap>
+    <AssemblyTitle>Tray Folder</AssemblyTitle>
+    <!-- Owner-drawn controls with plain properties; no designer is used. -->
+    <NoWarn>$(NoWarn);WFO1000</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="folder-white.ico" LogicalName="folder-white.ico" />
+    <EmbeddedResource Include="folder-dark.ico" LogicalName="folder-dark.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Interop.UIAutomationClient" Version="10.19041.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,15 @@
+# build output
+build/
+publish/
+dist/
+bin/
+obj/
+*.user
+.vs/
+
+# a user's own data, written next to the exe
+settings.json
+settings.json.*
+log.txt
+
+__pycache__/
